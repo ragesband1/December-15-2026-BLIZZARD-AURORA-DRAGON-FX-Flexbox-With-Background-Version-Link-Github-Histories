@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLIZZARD AURORA • DRAGON FX</title>
+<style>
+body{margin:0;padding:0;height:100vh;width:100vw;overflow:hidden;background:black;position:relative;font-family:Arial,sans-serif;
+  transition:filter 5s ease-in-out;filter:hue-rotate(0deg) saturate(100%)}
+
+/* BACKGROUND SLIDESHOW */
+.background{position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('1.jpg');background-size:cover;background-position:center;transition:opacity 0.4s ease;z-index:1;filter:contrast(1.2) saturate(1.4) brightness(1.1)}
+
+/* AURORA BOREALIS */
+.aurora{position:absolute;left:-20%;top:-15%;width:140%;height:70%;z-index:2;pointer-events:none;filter:blur(14px);mix-blend-mode:screen;opacity:0.85}
+.aurora span{position:absolute;left:0;right:0;top:0;height:100%;animation:auroraMove 9s ease-in-out infinite alternate;
+  -webkit-mask-image:linear-gradient(to bottom,black 15%,transparent 95%);mask-image:linear-gradient(to bottom,black 15%,transparent 95%)}
+.aurora span:nth-child(1){background:linear-gradient(90deg,transparent,#00ff9d 25%,#00e5ff 45%,transparent 75%);opacity:0.7}
+.aurora span:nth-child(2){background:linear-gradient(90deg,transparent,#ff3cac 30%,#7cff00 55%,transparent 80%);opacity:0.5;top:12%;height:88%;animation-duration:13s;animation-delay:-4s}
+.aurora span:nth-child(3){background:linear-gradient(90deg,transparent,#8a2bff 35%,#00ffe1 60%,transparent 85%);opacity:0.55;top:4%;height:80%;animation-duration:11s;animation-delay:-7s}
+@keyframes auroraMove{0%{transform:translateX(-6%) skewX(-10deg) scaleY(0.85)}100%{transform:translateX(6%) skewX(10deg) scaleY(1.15)}}
+
+/* BLIZZARD SNOW (canvas) */
+#snow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+.gradient-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,0,255,0.22);animation:bodyGradient 2.5s infinite linear, septicFlash 0.2s infinite;z-index:4;pointer-events:none}
+.border{position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;border:12px solid transparent;border-image-slice:1;border-image-source:linear-gradient(45deg,magenta,deeppink,red,purple);border-image-repeat:stretch;animation:borderPulse 0.7s infinite, septicShock 0.12s infinite;z-index:5;pointer-events:none}
+@keyframes septicShock{0%{transform:translate(0,0)}15%{transform:translate(-3px,2px) skew(1.5deg)}30%{transform:translate(3px,-2px) skew(-1.5deg)}100%{transform:translate(0,0)}}
+@keyframes septicFlash{0%,90%,100%{opacity:1}95%{opacity:0.8;filter:brightness(2)}}
+@keyframes bodyGradient{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes borderPulse{0%{border-color:magenta}50%{border-color:cyan}100%{border-color:magenta}}
+
+/* GRID NG 54 KAHON */
+.grid-container{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(10,80px);grid-template-rows:repeat(6,80px);gap:10px;z-index:10;max-width:95vw;max-height:90vh;overflow:auto;padding:6px}
+.box{width:80px;height:80px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,0.3);border:3px solid transparent;border-radius:15px;cursor:pointer;font-size:10px;font-weight:900;color:white;animation:neonBlink 1s infinite alternate;box-shadow:inset 0 0 0 3px var(--neon-color,magenta),0 0 10px var(--neon-color),0 0 20px var(--neon-color);text-align:center;user-select:none;line-height:1.2;padding:2px;box-sizing:border-box;transition:transform 0.15s ease}
+.box:active{transform:scale(0.92)}
+.box-num{font-size:14px;font-weight:900;color:cyan;text-shadow:0 0 8px cyan;margin-bottom:2px}
+.box:nth-child(odd){--neon-color:magenta}
+.box:nth-child(even){--neon-color:cyan}
+@keyframes neonBlink{0%{text-shadow:0 0 10px cyan}100%{text-shadow:0 0 20px magenta}}
+
+/* RAINBOW NEON NA GLOW KAPAG NA-CLICK (5 SEGUNDO) */
+.box.fx-rainbow{animation:neonRainbowCycle 1.6s linear infinite !important;background:rgba(0,0,0,0.35) !important}
+.box.fx-rainbow .box-num{animation:neonRainbowTextCycle 1.6s linear infinite !important}
+@keyframes neonRainbowCycle{
+  0%{border-color:#ff004c;color:#ff004c;box-shadow:inset 0 0 0 3px #ff004c,0 0 14px #ff004c,0 0 28px #ff004c}
+  17%{border-color:#ff7b00;color:#ff7b00;box-shadow:inset 0 0 0 3px #ff7b00,0 0 14px #ff7b00,0 0 28px #ff7b00}
+  34%{border-color:#ffe600;color:#ffe600;box-shadow:inset 0 0 0 3px #ffe600,0 0 14px #ffe600,0 0 28px #ffe600}
+  51%{border-color:#00ff66;color:#00ff66;box-shadow:inset 0 0 0 3px #00ff66,0 0 14px #00ff66,0 0 28px #00ff66}
+  68%{border-color:#00f0ff;color:#00f0ff;box-shadow:inset 0 0 0 3px #00f0ff,0 0 14px #00f0ff,0 0 28px #00f0ff}
+  85%{border-color:#b700ff;color:#b700ff;box-shadow:inset 0 0 0 3px #b700ff,0 0 14px #b700ff,0 0 28px #b700ff}
+  100%{border-color:#ff004c;color:#ff004c;box-shadow:inset 0 0 0 3px #ff004c,0 0 14px #ff004c,0 0 28px #ff004c}
+}
+@keyframes neonRainbowTextCycle{
+  0%{color:#ff004c;text-shadow:0 0 10px #ff004c}
+  17%{color:#ff7b00;text-shadow:0 0 10px #ff7b00}
+  34%{color:#ffe600;text-shadow:0 0 10px #ffe600}
+  51%{color:#00ff66;text-shadow:0 0 10px #00ff66}
+  68%{color:#00f0ff;text-shadow:0 0 10px #00f0ff}
+  85%{color:#b700ff;text-shadow:0 0 10px #b700ff}
+  100%{color:#ff004c;text-shadow:0 0 10px #ff004c}
+}
+
+/* DRAGON BALL / MAGMA / ACID / HYPERDRIVE EFFECTS (canvas) */
+#fx{position:fixed;top:0;left:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* SUBTITLE NG AI VOICE + HINT */
+#subtitle{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:30;color:#fff;font-weight:900;font-size:18px;text-shadow:0 0 10px magenta,0 0 20px cyan;background:rgba(0,0,0,0.45);padding:8px 16px;border-radius:10px;pointer-events:none;max-width:90vw;text-align:center;min-height:1em}
+#hint{position:fixed;top:14px;left:50%;transform:translateX(-50%);color:cyan;font-size:12px;font-weight:900;z-index:30;pointer-events:none;text-shadow:0 0 8px cyan;white-space:nowrap}
+
+#netIndicator{position:fixed;bottom:16px;right:20px;z-index:50;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:900;background:rgba(0,0,0,0.75);color:lime;border:1px solid lime;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="background"></div>
+<div class="aurora"><span></span><span></span><span></span></div>
+<canvas id="snow"></canvas>
+<div class="gradient-overlay"></div>
+<div class="border"></div>
+<div class="grid-container" id="grid"></div>
+<canvas id="fx"></canvas>
+<div id="hint">I-CLICK ANG KAHON • TUNOG + BOSES + EFFECTS</div>
+<div id="subtitle"></div>
+<div id="netIndicator">ONLINE • STAY ACTIVE</div>
+
+<script>
+// 1. BACKGROUND SLIDESHOW
+let index = 1;
+const totalImages = 13;
+const bg = document.querySelector('.background');
+setInterval(() => {
+  bg.style.opacity = 0;
+  setTimeout(() => {
+    bg.style.backgroundImage = `url('${index}.jpg')`;
+    bg.style.opacity = 1;
+    index = (index % totalImages) + 1;
+  }, 400);
+}, 2000);
+
+// 2. BLIZZARD SNOW STORM (canvas)
+const snowCanvas = document.getElementById('snow');
+const sctx = snowCanvas.getContext('2d');
+let W = 0, H = 0;
+function resize() {
+  W = snowCanvas.width = fxCanvas.width = window.innerWidth;
+  H = snowCanvas.height = fxCanvas.height = window.innerHeight;
+}
+const fxCanvas = document.getElementById('fx');
+const fctx = fxCanvas.getContext('2d');
+window.addEventListener('resize', resize);
+resize();
+
+function newFlake(init) {
+  return {
+    x: Math.random() * W,
+    y: init ? Math.random() * H : -10,
+    r: 0.8 + Math.random() * 3,
+    vy: 1 + Math.random() * 2.5,
+    ph: Math.random() * Math.PI * 2
+  };
+}
+const flakes = Array.from({ length: 280 }, () => newFlake(true));
+const streaks = Array.from({ length: 45 }, () => ({ x: Math.random() * W, y: Math.random() * H, len: 40 + Math.random() * 90, sp: 0 }));
+
+function drawSnow(t) {
+  sctx.clearRect(0, 0, W, H);
+  const gust = 4 + 3 * Math.sin(t * 0.0007) + 2 * Math.sin(t * 0.0023);
+
+  // wind streaks ng blizzard
+  sctx.strokeStyle = 'rgba(220,245,255,0.28)';
+  sctx.lineWidth = 1.2;
+  for (const s of streaks) {
+    s.x += gust * 3.2;
+    s.y += 0.6;
+    if (s.x > W + 100) { s.x = -100; s.y = Math.random() * H; }
+    if (s.y > H) s.y = 0;
+    sctx.beginPath();
+    sctx.moveTo(s.x, s.y);
+    sctx.lineTo(s.x - s.len, s.y + s.len * 0.05);
+    sctx.stroke();
+  }
+
+  // snowflakes
+  sctx.fillStyle = '#ffffff';
+  for (const f of flakes) {
+    f.ph += 0.02;
+    f.x += gust * (0.5 + f.r * 0.25) + Math.sin(f.ph) * 0.6;
+    f.y += f.vy;
+    if (f.y > H + 10 || f.x > W + 20) Object.assign(f, newFlake(false), { x: Math.random() * W - 50 });
+    if (f.x < -50) f.x = W + 20;
+    sctx.globalAlpha = 0.55 + f.r * 0.12;
+    sctx.beginPath();
+    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    sctx.fill();
+  }
+  sctx.globalAlpha = 1;
+  requestAnimationFrame(drawSnow);
+}
+requestAnimationFrame(drawSnow);
+
+// 3. AUDIO: BACKGROUND WIND + SOUND EFFECTS (sintetiko, walang file na kailangan)
+let actx = null, master = null, noiseBuf = null;
+function initAudio() {
+  if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  master = actx.createGain();
+  master.gain.value = 0.7;
+  master.connect(actx.destination);
+
+  noiseBuf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+  // background: umiihip na hangin ng blizzard + low drone
+  const wind = actx.createBufferSource();
+  wind.buffer = noiseBuf;
+  wind.loop = true;
+  const wf = actx.createBiquadFilter();
+  wf.type = 'lowpass';
+  wf.frequency.value = 600;
+  const wg = actx.createGain();
+  wg.gain.value = 0.1;
+  const lfo = actx.createOscillator();
+  lfo.frequency.value = 0.15;
+  const lg = actx.createGain();
+  lg.gain.value = 0.04;
+  lfo.connect(lg).connect(wg.gain);
+  wind.connect(wf).connect(wg).connect(master);
+  wind.start();
+  lfo.start();
+
+  const drone = actx.createOscillator();
+  drone.type = 'triangle';
+  drone.frequency.value = 55;
+  const dg = actx.createGain();
+  dg.gain.value = 0.04;
+  drone.connect(dg).connect(master);
+  drone.start();
+}
+
+function nz(t0, dur, type, f1, f2, q, g) {
+  const s = actx.createBufferSource();
+  s.buffer = noiseBuf;
+  const f = actx.createBiquadFilter();
+  f.type = type;
+  f.frequency.setValueAtTime(f1, t0);
+  if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  f.Q.value = q || 1;
+  const e = actx.createGain();
+  e.gain.setValueAtTime(0.0001, t0);
+  e.gain.exponentialRampToValueAtTime(g, t0 + 0.02);
+  e.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  s.connect(f).connect(e).connect(master);
+  s.start(t0);
+  s.stop(t0 + dur + 0.05);
+}
+
+function tn(t0, dur, type, f1, f2, g) {
+  const o = actx.createOscillator();
+  o.type = type;
+  o.frequency.setValueAtTime(f1, t0);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  const e = actx.createGain();
+  e.gain.setValueAtTime(0.0001, t0);
+  e.gain.exponentialRampToValueAtTime(g, t0 + 0.01);
+  e.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(e).connect(master);
+  o.start(t0);
+  o.stop(t0 + dur + 0.05);
+}
+
+const SOUNDS = {
+  // blades: swoosh + clang
+  blade() {
+    const t = actx.currentTime;
+    nz(t, 0.25, 'bandpass', 2500, 400, 2, 0.6);
+    nz(t + 0.22, 0.08, 'highpass', 5000, null, 1, 0.5);
+    tn(t + 0.22, 0.6, 'square', 1800, 900, 0.12);
+    tn(t + 0.22, 0.5, 'triangle', 2700, 1600, 0.1);
+  },
+  // hame hame wave: charge + boom
+  kame() {
+    const t = actx.currentTime;
+    tn(t, 1.6, 'sawtooth', 180, 900, 0.08);
+    nz(t, 1.6, 'bandpass', 300, 3000, 1.5, 0.35);
+    tn(t + 1.6, 0.9, 'sine', 90, 25, 0.9);
+    nz(t + 1.6, 0.9, 'lowpass', 1200, 60, 0.7, 0.9);
+  },
+  // magma: rumble + bubbles
+  magma() {
+    const t = actx.currentTime;
+    nz(t, 2.2, 'lowpass', 250, 80, 0.7, 0.8);
+    for (let k = 0; k < 10; k++) tn(t + Math.random() * 2, 0.12, 'sine', 300 + Math.random() * 500, 600 + Math.random() * 400, 0.12);
+  },
+  // acid rain: hiss + droplets
+  acid() {
+    const t = actx.currentTime;
+    nz(t, 2.2, 'highpass', 4000, null, 0.7, 0.08);
+    for (let k = 0; k < 18; k++) tn(t + Math.random() * 2.1, 0.09, 'sine', 1200 + Math.random() * 1200, 2400, 0.1);
+  },
+  // hyperdrive: warp whoosh + pings
+  hyper() {
+    const t = actx.currentTime;
+    nz(t, 1.8, 'bandpass', 200, 6000, 2, 0.6);
+    tn(t, 1.8, 'sawtooth', 100, 1600, 0.06);
+    for (let k = 0; k < 5; k++) tn(t + 1.6 + k * 0.05, 0.15, 'sine', 900 + k * 200, 1800 + k * 200, 0.12);
+  }
+};
+
+// 4. AI VOICE
+const subtitle = document.getElementById('subtitle');
+const hint = document.getElementById('hint');
+let subT = null;
+function speak(text) {
+  subtitle.textContent = text;
+  clearTimeout(subT);
+  subT = setTimeout(() => { subtitle.textContent = ''; }, 3200);
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(x => /^(fil|tl)/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang));
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.pitch = 0.6 + Math.random() * 0.8;
+  u.rate = 0.95;
+  u.volume = 1;
+  speechSynthesis.speak(u);
+}
+
+// 5. VISUAL EFFECTS
+const FX_TYPES = {
+  blade:  { line: 'Tsang! Espada ng kapalaran!' },
+  kame:   { line: 'Kamehameha! Hame hame haaa!' },
+  magma:  { line: 'Magma ng galit ng lupa!' },
+  acid:   { line: 'Acid rain, ulan ng lason!' },
+  hyper:  { line: 'Hyperdrive, lakad na!' }
+};
+const TYPE_KEYS = Object.keys(FX_TYPES);
+
+let fxParts = [];
+let fxRunning = false;
+let frame = 0;
+
+function spawnFx(type, cx, cy) {
+  if (type === 'blade') {
+    for (let k = 0; k < 7; k++) {
+      const a = Math.random() * Math.PI;
+      const sxp = cx + (Math.random() - 0.5) * 300;
+      const syp = cy + (Math.random() - 0.5) * 200;
+      fxParts.push({ t: 'blade', x: sxp, y: syp, ux: Math.cos(a), uy: Math.sin(a), L: 500 + Math.random() * 300, life: 0, max: 30, hue: Math.random() * 360 });
+    }
+  } else if (type === 'kame') {
+    fxParts.push({ t: 'kame', x: cx, y: cy, ang: Math.random() * Math.PI * 2, life: 0, max: 110, hue: Math.random() * 360 });
+  } else if (type === 'magma') {
+    for (let k = 0; k < 120; k++) {
+      fxParts.push({ t: 'magma', x: Math.random() * W, y: H + 10, vy: -(2 + Math.random() * 5), r: 4 + Math.random() * 12, life: 0, max: 120 + Math.random() * 80, hue: 10 + Math.random() * 40 });
+    }
+  } else if (type === 'acid') {
+    for (let k = 0; k < 160; k++) {
+      fxParts.push({ t: 'acid', x: Math.random() * W, y: -20 - Math.random() * 300, vy: 9 + Math.random() * 9, life: 0, max: 200, hue: 90 + Math.random() * 60 });
+    }
+  } else if (type === 'hyper') {
+    for (let k = 0; k < 140; k++) {
+      fxParts.push({ t: 'hyper', x: cx, y: cy, ang: Math.random() * Math.PI * 2, life: 0, max: 90, hue: Math.random() * 360 });
+    }
+  }
+  if (!fxRunning) {
+    fxRunning = true;
+    requestAnimationFrame(fxLoop);
+  }
+}
+
+const rainbow = (p, a) => `hsla(${(p.hue + frame * 4) % 360},100%,60%,${a})`;
+
+function drawPart(p) {
+  const a = Math.max(0, 1 - p.life / p.max);
+  if (p.t === 'blade') {
+    const pr = Math.min(1, p.life / 12);
+    const c = rainbow(p, a);
+    fctx.strokeStyle = c; fctx.shadowColor = c; fctx.shadowBlur = 20; fctx.lineWidth = 3;
+    fctx.beginPath();
+    fctx.moveTo(p.x, p.y);
+    fctx.lineTo(p.x + p.ux * p.L * pr, p.y + p.uy * p.L * pr);
+    fctx.stroke();
+  } else if (p.t === 'kame') {
+    const c = rainbow(p, 1);
+    if (p.life < 40) {
+      const r = p.life * 1.4;
+      const g = fctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r + 1);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.5, c);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      fctx.fillStyle = g; fctx.shadowBlur = 0;
+      fctx.beginPath(); fctx.arc(p.x, p.y, r + 1, 0, Math.PI * 2); fctx.fill();
+    } else {
+      const d = Math.min(2600, (p.life - 40) * 70);
+      const ex = p.x + Math.cos(p.ang) * d, ey = p.y + Math.sin(p.ang) * d;
+      const ba = Math.max(0, 1 - (p.life - 40) / (p.max - 40));
+      fctx.shadowColor = rainbow(p, ba); fctx.shadowBlur = 30;
+      fctx.strokeStyle = rainbow(p, ba); fctx.lineWidth = 30; fctx.lineCap = 'round';
+      fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(ex, ey); fctx.stroke();
+      fctx.strokeStyle = `rgba(255,255,255,${ba})`; fctx.lineWidth = 10;
+      fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(ex, ey); fctx.stroke();
+    }
+  } else if (p.t === 'magma') {
+    p.y += p.vy;
+    p.x += Math.sin((frame + p.r) * 0.05) * 0.8;
+    const c = `hsla(${p.hue},100%,55%,${a})`;
+    const g = fctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+    g.addColorStop(0, `hsla(${p.hue + 20},100%,80%,${a})`);
+    g.addColorStop(1, c);
+    fctx.shadowBlur = 0;
+    fctx.fillStyle = g;
+    fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fill();
+  } else if (p.t === 'acid') {
+    p.y += p.vy;
+    const c = rainbow(p, 0.9);
+    fctx.strokeStyle = c; fctx.shadowColor = c; fctx.shadowBlur = 8; fctx.lineWidth = 2;
+    fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(p.x, p.y + 14); fctx.stroke();
+  } else if (p.t === 'hyper') {
+    const dist = p.life * p.life * 0.12;
+    const c = rainbow(p, a);
+    fctx.strokeStyle = c; fctx.shadowColor = c; fctx.shadowBlur = 12; fctx.lineWidth = 1 + p.life / 30;
+    const cs = Math.cos(p.ang), sn = Math.sin(p.ang);
+    fctx.beginPath();
+    fctx.moveTo(p.x + cs * dist * 0.6, p.y + sn * dist * 0.6);
+    fctx.lineTo(p.x + cs * dist, p.y + sn * dist);
+    fctx.stroke();
+  }
+}
+
+function fxLoop() {
+  fctx.clearRect(0, 0, W, H);
+  frame++;
+  fxParts = fxParts.filter(p => p.life <= p.max);
+  for (const p of fxParts) {
+    drawPart(p);
+    p.life++;
+  }
+  fctx.shadowBlur = 0;
+  if (fxParts.length) {
+    requestAnimationFrame(fxLoop);
+  } else {
+    fxRunning = false;
+    fctx.clearRect(0, 0, W, H);
+  }
+}
+
+// 6. CLICK: TUNOG + BOSES + EFFECTS + RAINBOW + HUE/SATURATION (LAHAT NG KAHON, WALANG LINK)
+let hueTimer = null;
+function triggerFx(el) {
+  initAudio();
+
+  const type = TYPE_KEYS[Math.floor(Math.random() * TYPE_KEYS.length)];
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+
+  // rainbow neon sa kahon, 5 segundo
+  el.classList.add('fx-rainbow');
+  clearTimeout(el._rainbowT);
+  el._rainbowT = setTimeout(() => el.classList.remove('fx-rainbow'), 5000);
+
+  // hue + saturation shift sa buong screen, 5 segundong slow transition pabalik
+  const h = Math.floor(Math.random() * 360);
+  const s = 150 + Math.floor(Math.random() * 150);
+  document.body.style.filter = `hue-rotate(${h}deg) saturate(${s}%)`;
+  clearTimeout(hueTimer);
+  hueTimer = setTimeout(() => {
+    document.body.style.filter = 'hue-rotate(0deg) saturate(100%)';
+  }, 5000);
+
+  SOUNDS[type]();
+  speak(FX_TYPES[type].line);
+  spawnFx(type, cx, cy);
+}
+
+// 54 KAHON, LAHAT MAY PAREHONG EFFECT
+const grid = document.getElementById('grid');
+for (let i = 0; i < 54; i++) {
+  const b = document.createElement('div');
+  b.className = 'box';
+  b.innerHTML = `<span class="box-num">${i + 1}</span><span style="font-size:8px;">CLICK ME</span>`;
+  b.addEventListener('click', () => triggerFx(b));
+  grid.appendChild(b);
+}
+
+// 7. NETWORK INDICATOR & STAY ACTIVE
+const netIndicator = document.getElementById('netIndicator');
+function updateNetworkStatus() {
+  if (!navigator.onLine) {
+    netIndicator.innerText = 'OFFLINE';
+    netIndicator.style.color = '#ff0055';
+    netIndicator.style.borderColor = '#ff0055';
+  } else {
+    netIndicator.innerText = 'ONLINE • STAY ACTIVE';
+    netIndicator.style.color = 'lime';
+    netIndicator.style.borderColor = 'lime';
+  }
+}
+window.addEventListener('offline', updateNetworkStatus);
+window.addEventListener('online', updateNetworkStatus);
+updateNetworkStatus();
+</script>
+</body>
+</html>
